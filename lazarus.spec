@@ -22,6 +22,7 @@ Patch4:		lazarus-4.8-qt6-wayland-xcb.patch
 BuildRequires:	desktop-file-utils
 BuildRequires:	fpc >= 3.2.2
 BuildRequires:	fpc-src >= 3.2.2
+BuildRequires:	make
 BuildRequires:	gdb
 BuildRequires:	qmake-qt6
 BuildRequires:	pkgconfig(Qt6Core)
