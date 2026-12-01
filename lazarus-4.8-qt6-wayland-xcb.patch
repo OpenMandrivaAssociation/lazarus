@@ -1,0 +1,12 @@
+diff -up lazarus-4.8/lazarus/lcl/interfaces/qt6/cbindings/src/qapplication_c.cpp.omv~ lazarus-4.8/lazarus/lcl/interfaces/qt6/cbindings/src/qapplication_c.cpp
+--- lazarus-4.8/lazarus/lcl/interfaces/qt6/cbindings/src/qapplication_c.cpp.omv~
++++ lazarus-4.8/lazarus/lcl/interfaces/qt6/cbindings/src/qapplication_c.cpp
+@@ -12,6 +12,9 @@
+ 
+ QApplicationH QApplication_Create(int* argc, char** argv, int AnonParam3)
+ {
++	// FreePascal's Qt bindings crash on startup on Wayland, but
++	// the xcb backend works fine even under XWayland
++	setenv("QT_QPA_PLATFORM", "xcb", 1);
+ 	return (QApplicationH) new QApplication(*(int*)argc, argv, AnonParam3);
+ }

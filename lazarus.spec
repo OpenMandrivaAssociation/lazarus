@@ -6,7 +6,7 @@
 
 Summary:	Lazarus Component Library and IDE for Freepascal
 Name:		lazarus
-Version:	3.6
+Version:	4.8
 Release:	1
 # GNU Classpath style exception, see COPYING.modifiedLGPL
 License:	GPLv2+ and MPLv1.1 and LGPLv2+ with exceptions
@@ -18,9 +18,10 @@ Source10:	lazarus.rpmlintrc
 #Patch1:		Desktop_patch.diff
 Patch0:		lazarus-2.2.6-fix-crash-on-startup-in-wayland.patch
 Patch3:		add_gdb_settings.patch
+Patch4:		lazarus-4.8-qt6-wayland-xcb.patch
 BuildRequires:	desktop-file-utils
-BuildRequires:	fpc >= 2.6.0
-BuildRequires:	fpc-src >= 2.6.0
+BuildRequires:	fpc >= 3.2.2
+BuildRequires:	fpc-src >= 3.2.2
 BuildRequires:	gdb
 BuildRequires:	qmake-qt6
 BuildRequires:	pkgconfig(Qt6Core)
@@ -28,10 +29,10 @@ BuildRequires:	pkgconfig(Qt6Gui)
 BuildRequires:	pkgconfig(Qt6Network)
 BuildRequires:	pkgconfig(Qt6Widgets)
 BuildRequires:	pkgconfig(Qt6PrintSupport)
-Requires:	%{libname} = %{version}-%{release}
+Requires:	%{libname} = %{EVRD}
 Requires:	binutils
-Requires:	fpc >= 2.6.0
-Requires:	fpc-src >= 2.6.0
+Requires:	fpc >= 3.2.2
+Requires:	fpc-src >= 3.2.2
 Requires:	gdb
 Requires:	glibc-devel
 
